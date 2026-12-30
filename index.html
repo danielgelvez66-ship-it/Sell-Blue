@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sell Blue - Compra y venta</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- 1. ENCABEZADO -->
+  <header class="header">
+    <div class="header-top">
+      <h1 class="logo">Sell<span>Blue</span></h1>
+
+      <div class="search">
+        <input type="text" id="search-input" placeholder="Buscar productos, marcas y más...">
+        <button id="search-btn">Buscar</button>
+      </div>
+
+      <div class="header-actions">
+        <a href="#" id="open-login">Iniciar sesión</a>
+        <a href="#" class="cart" id="open-cart">🛒 Carrito <span class="cart-count" id="cart-count">0</span></a>
+      </div>
+    </div>
+
+    <nav class="categories">
+      <a href="#">Electrónica</a>
+      <a href="#">Hogar</a>
+      <a href="#">Moda</a>
+      <a href="#">Deportes</a>
+      <a href="#">Ofertas</a>
+    </nav>
+  </header>
+
+  <!-- 2. BANNER PRINCIPAL -->
+  <section class="banner">
+    <h2>Todo lo que buscas en un solo lugar</h2>
+    <p>Compra y vende fácil, rápido y seguro en Sell Blue.</p>
+  </section>
+
+  <!-- 3. CATÁLOGO DE PRODUCTOS -->
+  <main class="container">
+    <h2 class="section-title">Productos destacados</h2>
+    
+    <div class="products-grid">
+      
+      <!-- Producto 1 -->
+      <article class="product-card">
+        <img src="img/audifonos.jpg" alt="Audífonos">
+        <h3>Audífonos Bluetooth Pro</h3>
+        <p class="rating open-reviews" data-product="Audífonos Bluetooth Pro">★★★★☆ (45 reseñas - Ver/Opinar)</p>
+        <p class="price">$120.000</p>
+        <button class="btn-add" data-name="Audífonos Bluetooth Pro" data-price="120000">Agregar al carrito</button>
+      </article>
+
+      <!-- Producto 2 -->
+      <article class="product-card">
+        <img src="img/reloj.jpg" alt="Reloj">
+        <h3>Smartwatch Deportivo</h3>
+        <p class="rating open-reviews" data-product="Smartwatch Deportivo">★★★★★ (82 reseñas - Ver/Opinar)</p>
+        <p class="price">$185.000</p>
+        <button class="btn-add" data-name="Smartwatch Deportivo" data-price="185000">Agregar al carrito</button>
+      </article>
+
+      <!-- Producto 3 -->
+      <article class="product-card">
+        <img src="img/cafetera.jpg" alt="Cafetera">
+        <h3>Cafetera Espresso</h3>
+        <p class="rating open-reviews" data-product="Cafetera Espresso">★★★★☆ (19 reseñas - Ver/Opinar)</p>
+        <p class="price">$240.000</p>
+        <button class="btn-add" data-name="Cafetera Espresso" data-price="240000">Agregar al carrito</button>
+      </article>
+
+      <!-- Producto 4 -->
+      <article class="product-card">
+        <img src="img/tenis.jpg" alt="Tenis">
+        <h3>Tenis Running Ultra</h3>
+        <p class="rating open-reviews" data-product="Tenis Running Ultra">★★★★★ (64 reseñas - Ver/Opinar)</p>
+        <p class="price">$210.000</p>
+        <button class="btn-add" data-name="Tenis Running Ultra" data-price="210000">Agregar al carrito</button>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- 4. PANEL LATERAL DEL CARRITO -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <h3>Tu Carrito</h3>
+      <button id="close-cart" class="close-btn">✕</button>
+    </div>
+    
+    <div class="cart-items" id="cart-items">
+      <p class="empty-msg">Tu carrito está vacío.</p>
+    </div>
+
+    <div class="cart-footer">
+      <p class="cart-total">Total: <span id="cart-total">$0</span></p>
+      <button class="btn-checkout" id="btn-checkout">Continuar compra</button>
+    </div>
+  </aside>
+
+  <!-- 5. VENTANA MODAL: INICIAR SESIÓN (LOGIN) -->
+  <div class="modal" id="login-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Iniciar sesión en Sell Blue</h3>
+        <button class="close-modal" data-close="login-modal">✕</button>
+      </div>
+      <form id="login-form" class="modal-form">
+        <label for="user-name">Nombre de usuario</label>
+        <input type="text" id="user-name" placeholder="Ej. Daniel" required>
+
+        <label for="user-email">Correo electrónico</label>
+        <input type="email" id="user-email" placeholder="correo@ejemplo.com" required>
+
+        <label for="user-pass">Contraseña</label>
+        <input type="password" id="user-pass" placeholder="••••••••" required>
+
+        <button type="submit" class="btn-add">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. VENTANA MODAL: DIRECCIÓN DE ENVÍO Y MÉTODOS DE PAGO -->
+  <div class="modal" id="checkout-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Finalizar Compra</h3>
+        <button class="close-modal" data-close="checkout-modal">✕</button>
+      </div>
+      <form id="checkout-form" class="modal-form">
+        <h4>1. Dirección de envío</h4>
+        <input type="text" id="shipping-city" placeholder="Ciudad / Municipio (Ej. Cúcuta)" required>
+        <input type="text" id="shipping-address" placeholder="Dirección exacta (Calle, Barrio, Apto)" required>
+        <input type="tel" id="shipping-phone" placeholder="Teléfono de contacto" required>
+
+        <h4>2. Método de pago</h4>
+        <select id="payment-method" required>
+          <option value="">Selecciona cómo deseas pagar...</option>
+          <option value="tarjeta">Tarjeta de Crédito / Débito</option>
+          <option value="nequi">Nequi / Daviplata</option>
+          <option value="pse">Transferencia PSE</option>
+          <option value="efectivo">Pago contra entrega (Efectivo)</option>
+        </select>
+
+        <button type="submit" class="btn-checkout">Confirmar pedido</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 7. VENTANA MODAL: RESEÑAS DE USUARIOS -->
+  <div class="modal" id="reviews-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="review-product-title">Reseñas del producto</h3>
+        <button class="close-modal" data-close="reviews-modal">✕</button>
+      </div>
+
+      <div id="reviews-list" class="reviews-list">
+        <p><strong>Laura M.</strong> ★★★★★: Excelente calidad y llegó súper rápido.</p>
+        <p><strong>Carlos R.</strong> ★★★★☆: Muy buen producto por el precio.</p>
+      </div>
+
+      <form id="review-form" class="modal-form">
+        <h4>Deja tu opinión</h4>
+        <select id="review-stars" required>
+          <option value="★★★★★">★★★★★ (5 estrellas)</option>
+          <option value="★★★★☆">★★★★☆ (4 estrellas)</option>
+          <option value="★★★☆☆">★★★☆☆ (3 estrellas)</option>
+          <option value="★★☆☆☆">★★☆☆☆ (2 estrellas)</option>
+          <option value="★☆☆☆☆">★☆☆☆☆ (1 estrella)</option>
+        </select>
+        <textarea id="review-comment" rows="3" placeholder="Escribe qué te pareció el producto..." required></textarea>
+        <button type="submit" class="btn-add">Publicar reseña</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 8. PIE DE PÁGINA -->
+  <footer class="footer">
+    <p>&copy; 2026 Sell Blue - Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- CONEXIÓN CON JAVASCRIPT -->
+  <script src="js/app.js"></script>
+</body>
+</html>
